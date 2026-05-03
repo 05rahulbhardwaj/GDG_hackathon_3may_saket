@@ -1,8 +1,8 @@
 FROM python:3.11-slim
 
-# Install system dependencies (OpenCV + ffmpeg)
+# Install system dependencies (ffmpeg)
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libgl1-mesa-glx libglib2.0-0 ffmpeg \
+    ffmpeg \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -18,6 +18,8 @@ COPY webapp/backend/ ./backend/
 COPY webapp/frontend/dist/ ./backend/static/
 
 # Install Python dependencies
+# Explicitly install CPU-only PyTorch to save massive amounts of space/memory during build
+RUN pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu
 RUN pip install --no-cache-dir \
     flask flask-cors ultralytics opencv-python-headless numpy tqdm requests gunicorn
 
