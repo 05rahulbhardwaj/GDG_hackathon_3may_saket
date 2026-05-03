@@ -629,6 +629,39 @@ body::before {
   max-width: 500px;
 }
 
+.classifier-examples {
+  width: 100%;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.classifier-examples p {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.examples-gallery {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.examples-gallery img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.examples-gallery img:hover {
+  transform: scale(1.05);
+  border-color: var(--accent-cyan);
+}
+
 .dropzone.has-preview {
   padding: 12px;
   cursor: default;

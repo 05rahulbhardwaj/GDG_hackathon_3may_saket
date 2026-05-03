@@ -2,6 +2,8 @@
 
 **Team Eternal AI** is a full-stack, AI-powered web application that brings **real-time cricket biomechanics and analytics** to coaches, players, and analysts. By leveraging advanced Computer Vision and LLMs, it turns standard cricket videos and images into actionable coaching data — without the need for expensive lab equipment.
 
+🌐 **Live Demo:** [https://team-eternal-ai-756566763557.asia-south1.run.app/](https://team-eternal-ai-756566763557.asia-south1.run.app/)
+
 ---
 
 ## 📸 Screenshots

@@ -127,6 +127,17 @@ export default function Classifier({ onBack }) {
     setResult(null)
   }
 
+  const handleExample = async (src, filename) => {
+    try {
+      const response = await fetch(src)
+      const blob = await response.blob()
+      const file = new File([blob], filename, { type: blob.type })
+      handleFile(file)
+    } catch (err) {
+      alert("Failed to load example image")
+    }
+  }
+
   const info = result ? (BALL_INFO[result.ball_type] || DEFAULT_INFO) : null
 
   return (
@@ -157,6 +168,17 @@ export default function Classifier({ onBack }) {
               </>
             )}
           </div>
+
+          {!preview && (
+            <div className="classifier-examples">
+              <p>Or try one of these examples:</p>
+              <div className="examples-gallery">
+                <img src="/examples/bouncer.png" alt="Bouncer" onClick={() => handleExample('/examples/bouncer.png', 'bouncer.png')} />
+                <img src="/examples/full_toss.png" alt="Full Toss" onClick={() => handleExample('/examples/full_toss.png', 'full_toss.png')} />
+                <img src="/examples/yorker.png" alt="Yorker" onClick={() => handleExample('/examples/yorker.png', 'yorker.png')} />
+              </div>
+            </div>
+          )}
 
           {preview && (
             <div className="classifier-actions">
