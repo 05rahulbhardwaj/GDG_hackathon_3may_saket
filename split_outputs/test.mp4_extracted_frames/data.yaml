@@ -1,0 +1,4 @@
+train: C:/Users/rahul/Videos/GDG_hackathon/split_outputs/test.mp4_extracted_frames/train/images
+val: C:/Users/rahul/Videos/GDG_hackathon/split_outputs/test.mp4_extracted_frames/test/images
+nc: 1
+names: ['ball']
